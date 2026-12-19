@@ -4,7 +4,7 @@
 
 Anthropic marks the original release as unmaintained. We track changes to the upstream repository, review them for inclusion and develop our own improvements to the language, compiler, libraries and tools. This fork is independent of Anthropic.
 
-[Report a bug](https://github.com/rattlelang/rattle/issues/new?template=bug.yml) · [Propose a change](https://github.com/rattlelang/rattle/issues/new?template=proposal.yml) · [Contribute](CONTRIBUTING.md) · [Upstream status](https://github.com/rattlelang/rattle/actions/workflows/upstream.yml) · [Awesome Rattle](https://github.com/rattlelang/awesome-rattle)
+[Report a bug](https://github.com/rattlelang/rattle/issues/new?template=bug.yml) · [Propose a change](https://github.com/rattlelang/rattle/issues/new?template=proposal.yml) · [Contribute](CONTRIBUTING.md) · [Upstream status](https://github.com/rattlelang/rattle/actions/workflows/upstream.yml) · [Awesome Rattle](https://github.com/rattlelang/awesome-rattle) · [Join Discord](https://discord.gg/c6Ap8GQkFA)
 
 > [!WARNING]
 > Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.
