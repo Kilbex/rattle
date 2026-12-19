@@ -1,6 +1,6 @@
 # AnTT
 
-Research preview. Not maintained and not accepting contributions.
+This directory contains the AnTT research preview in the [community-maintained Rattle fork](../README.md). We welcome [contributions](../CONTRIBUTING.md) here. [Anthropic’s original release](https://github.com/anthropics/rattle/tree/main/antt) is unmaintained.
 
 Copyright 2026 Anthropic PBC
 

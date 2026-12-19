@@ -1,17 +1,29 @@
-# Rattle
+# 🪇 Rattle
 
-Research preview. Not maintained and not accepting contributions.
+**[rattlelang/rattle](https://github.com/rattlelang/rattle) is an independently maintained community fork** of [Anthropic’s Rattle research preview](https://github.com/anthropics/rattle). Rattle is a Rust-like systems language with contracts and proofs written in AnTT.
+
+Anthropic marks the original release as unmaintained. We track changes to the upstream repository, review them for inclusion and develop our own improvements to the language, compiler, libraries and tools. This fork is independent of Anthropic.
+
+[Report a bug](https://github.com/rattlelang/rattle/issues/new?template=bug.yml) · [Propose a change](https://github.com/rattlelang/rattle/issues/new?template=proposal.yml) · [Contribute](CONTRIBUTING.md) · [Upstream status](https://github.com/rattlelang/rattle/actions/workflows/upstream.yml) · [Awesome Rattle](https://github.com/rattlelang/awesome-rattle)
 
 > [!WARNING]
 > Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.
 
-Rattle is a Rust-like, dependently-typed language with the following goals:
+## Community development
+
+Useful contributions include reproducible build instructions, clearer proof diagnostics and small examples that pair contracts with tests. We welcome independent work on the compiler, AnTT and the x86 model. Start with the [language guide](rattle/docs/GUIDE.md), the [AnTT primer](antt/docs/primer.md) or the [open questions](#open-questions).
+
+The fork starts from [Anthropic’s initial release](https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56). The [maintenance guide](CONTRIBUTING.md#tracking-upstream) explains how upstream changes are reviewed. The overview and benchmark claims below describe the original research release.
+
+## Original project goals
+
+Rattle is a Rust-like, dependently typed language with the following goals:
 
 - **Correctness**: Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor. It includes memory safety by default but scales up to functional correctness proofs of large systems, and it clearly states its assumptions on its environment.
 - **Fast compilation**: Rattle aims for 10x faster debug builds than Rust and fast incremental builds, with less than 100ms from an edit to a binary in incremental mode.
 - **Fast binaries**: Rattle is as expressive as Rust and is suitable for low-level systems programming, from OS kernels and drivers to language runtimes to distributed systems. It has a fully verified, self-hosted O3 backend that is competitive with LLVM O3.
 
-We built Rattle to enable the development of high-performance, general-purpose programs with strong correctness guarantees and a relatively small trusted codebase. Our design of Rattle is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations. We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.
+Anthropic built Rattle to enable the development of high-performance, general-purpose programs with strong correctness guarantees and a relatively small trusted codebase. Our design of Rattle is intended to scale to large codebases and with increasing model intelligence, where smarter models can assist with mechanizing the proofs for increasingly complex implementations. We believe formal verification of programs is a critical technology for enabling the correct and secure development of software when LLMs write most code.
 
 This repository contains several major artifacts:
 

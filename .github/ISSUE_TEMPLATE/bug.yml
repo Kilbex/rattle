@@ -1,0 +1,25 @@
+name: Report a bug
+description: Report a reproducible problem in the compiler, libraries, AnTT, model or documentation.
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Revision and environment
+      description: Include the commit, operating system, CPU architecture and target.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest example and exact commands. Remove private data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include relevant output and indicate whether proofs were enabled.
+    validations:
+      required: true

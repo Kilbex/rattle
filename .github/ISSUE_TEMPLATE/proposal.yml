@@ -1,0 +1,23 @@
+name: Propose a change
+description: Discuss an independent improvement or an upstream change worth adopting.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Give an example of a program or workflow that would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Sketch the behavior or link the relevant upstream commit.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Compatibility and proof impact
+      description: What might break? Which tests or proof obligations would establish the intended behavior?

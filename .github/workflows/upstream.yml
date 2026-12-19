@@ -1,0 +1,44 @@
+name: Track Anthropic Rattle
+
+on:
+  schedule:
+    - cron: "23 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upstream:
+    if: github.repository == 'rattlelang/rattle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      REVIEWED_SHA: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+    steps:
+      - name: Compare the upstream tip with the last reviewed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=https://github.com/anthropics/rattle
+          if ! tip=$(gh api repos/anthropics/rattle/commits/main --jq .sha); then
+            echo "::error::Could not fetch the upstream revision. Retry this check."
+            exit 2
+          fi
+          [[ "$tip" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Unexpected upstream revision"; exit 2; }
+          {
+            echo "## Upstream review"
+            echo "Last reviewed [$REVIEWED_SHA]($url/commit/$REVIEWED_SHA)"
+            echo
+            echo "Current upstream [$tip]($url/commit/$tip)"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$tip" != "$REVIEWED_SHA" ]]; then
+            compare="$url/compare/$REVIEWED_SHA...$tip"
+            echo "[Review the upstream changes]($compare)" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Upstream changed. Review $compare"
+            exit 1
+          fi
+          echo "No new upstream changes." >> "$GITHUB_STEP_SUMMARY"
