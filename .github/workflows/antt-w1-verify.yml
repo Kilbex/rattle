@@ -1,0 +1,35 @@
+name: antt W1 verification
+
+on:
+  push:
+    branches: ["ci-verify-antt-macos-tests"]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: antt
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain pinned by antt/rust-toolchain.toml
+        run: |
+          rustup show
+          rustc --version
+          cargo --version
+      - name: rustfmt, American spelling, debug-only places
+        run: |
+          cargo fmt --all -- --check
+          python3 tools/american/american.py --check
+          python3 tools/debug-only-places/places.py --check
+      - name: clippy (-D warnings)
+        run: cargo clippy -p antt-export -p antt -p antt-elab --all-targets -- -D warnings
+      - name: changed tests on x86-64 Linux
+        run: |
+          cargo test -p antt-export --test antt_export_command
+          cargo test -p antt --test cli_no_huge_pages --test cli_cache_on_trust --test cli_streams_that_cannot_be_written
+          cargo test -p antt-elab --lib -- tests::modules::a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip tests::the_walk::behind_a_row
